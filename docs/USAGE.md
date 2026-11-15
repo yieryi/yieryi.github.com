@@ -335,13 +335,14 @@ seriesEn: Frontend Fundamentals
 
 ### 8.2 主题
 
-- 首次访问跟随系统 `prefers-color-scheme`。
-- Header 的月亮/太阳按钮切换日夜主题，选择会写入 `localStorage` 的 `wangkang-theme`，刷新后保持。
-- 日间：浅色纸面 + 深色文字，首屏/页面 Hero 也是浅色技术图。
-- 夜间：深空墨蓝 + 浅色文字，首屏/页面 Hero 为深色数字地形。
-- 颜色令牌在 `src/styles/tokens.css`：`--paper`、`--ink`、`--hero-bg`、`--hero-text` 等。
+- 默认深色（极客科技风）；首次访问不再跟随系统，Header 的月亮/太阳按钮切换日夜主题。
+- 选择会写入 `localStorage` 的 `wangkang-theme`，刷新后保持；浅色是可选主题。
+- 日间：浅 Zinc 纸面 + 深色文字，首屏/页面 Hero 为浅色技术图；Header/Footer 仍保持深色。
+- 夜间：`#09090b` 画布 + `#fafafa` 文字，首屏为深色数字地形。
+- 颜色令牌在 `src/styles/tokens.css`：`--canvas`、`--surface`、`--border`、`--text-1`、`--signal`、`--tech` 等；旧 token（`--paper`、`--ink`、`--accent`）作为兼容别名保留。
+- 新增组件优先使用新语义 token；需要浮在深色表面上的组件，使用 `--line-dark` / `--text-on-dark` 系列，避免浅色主题下边框过亮。
 - 3D 场景配色在 `src/scripts/hero/palette.ts` 中，通过 `MutationObserver` 监听 `data-theme` 自动切换。
-- 新增组件时不要写死白色/黑色，优先使用现有 token。
+- 设计原则、组件规则和取舍见 [`DESIGN_GEEK_TECH.md`](./DESIGN_GEEK_TECH.md)。
 
 ### 8.3 检查两种模式
 

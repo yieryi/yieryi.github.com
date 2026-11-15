@@ -74,7 +74,7 @@ export function createTrail(canvas: HTMLCanvasElement, hero: HTMLElement): Trail
     context.lineJoin = 'round';
     context.globalCompositeOperation = theme === 'dark' ? 'lighter' : 'source-over';
 
-    const baseColor = theme === 'dark' ? '56, 232, 198' : '8, 107, 94';
+    const baseColor = theme === 'dark' ? '34, 211, 238' : '29, 78, 216';
 
     for (let index = 1; index < points.length; index += 1) {
       const from = points[index - 1];

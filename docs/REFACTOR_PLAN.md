@@ -378,3 +378,4 @@ cover: engine
 | 2026-11-14 | 整理 2021–2023 Cesium 示例录屏：12 段 MP4 + WebP 封面，重写示例索引文章，视频仅站内播放不提供下载 |
 | 2026-11-14 | 修复首屏偶发退回扁平 CSS 山脊：WebGL context 丢失/创建失败时自动重建，成功后隐藏兜底；初始化失败重试 3 次 |
 | 2026-11-14 | Lab 示例索引改为真实状态：有录屏的示例标记“可看录屏”并链接到录屏索引，其余标记“仅存档”；移动端隐藏次要的“方向”列 |
+| 2026-11-15 | 新分支 `design/geek-tech`：按极客科技风重构视觉（深色优先、Zinc + Blue/Cyan、Bento Grid、Tech Spec Badge、自托管 Inter / JetBrains Mono）；详见 [`DESIGN_GEEK_TECH.md`](./DESIGN_GEEK_TECH.md)，未推送未部署 |

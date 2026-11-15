@@ -77,29 +77,41 @@ const structuredData = [personSchema, websiteSchema, ...(Array.isArray(schema) ?
 ---
 
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-theme="light">
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta id="theme-color-meta" name="theme-color" content="#f7f8fa" />
+    <meta name="color-scheme" content="dark light" />
+    <meta id="theme-color-meta" name="theme-color" content="#09090b" />
+    <link
+      rel="preload"
+      href="/fonts/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <script is:inline>
       (() => {
-        let theme = 'light';
+        // Dark is the default look; the toggle can still opt into light.
+        let theme = 'dark';
         try {
           const saved = localStorage.getItem('wangkang-theme');
-          if (saved === 'light' || saved === 'dark') {
-            theme = saved;
-          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            theme = 'dark';
-          }
+          if (saved === 'light' || saved === 'dark') theme = saved;
         } catch {
           // Ignore storage access errors.
         }
         document.documentElement.dataset.theme = theme;
         document.documentElement.classList.add('has-js');
         const meta = document.getElementById('theme-color-meta');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#070b12' : '#f7f8fa');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#09090b' : '#f4f4f5');
       })();
     </script>
     <noscript>

@@ -40,7 +40,7 @@ const copy = {
       '。关注三维渲染引擎、GIS 几何计算、三维建模与高精地图数据生产。目前在 高德 担任 高级地图工程师。',
     ctaWork: '查看项目案例',
     ctaWriting: '阅读技术文章',
-    capEyebrow: '01 · Capabilities',
+    capEyebrow: '01 // Capabilities',
     capTitle: '三维空间里的四个问题域',
     capDesc: '渲染、几何、数据与工程交付。不是技术栈罗列，而是三维空间里反复出现的问题。',
     capLink: '了解方向',
@@ -70,17 +70,31 @@ const copy = {
         items: ['TypeScript', 'Node.js', '工具链', '工程化'],
       },
     ],
-    workEyebrow: '02 · Selected Work',
+    toolboxTitle: '工具链',
+    toolboxDesc: '日常真正在用的东西，按层次排一下。',
+    toolboxItems: [
+      'C++ / OpenGL',
+      'WebGL / GLSL',
+      'Cesium',
+      'Three.js',
+      'TypeScript',
+      'Node.js',
+      'GDAL / Proj',
+      'Blender',
+      'Shader',
+      'Spatial Index',
+    ],
+    workEyebrow: '02 // Selected Work',
     workTitle: '三类空间计算问题',
     workDesc:
       '围绕三维引擎、GIS 几何与高精地图数据生产，记录公开可说的技术方案、关键设计与取舍。',
     workLink: '全部项目',
-    writingEyebrow: '03 · Writing',
+    writingEyebrow: '03 // Writing',
     writingTitle: '把踩过的坑写下来',
     writingDesc:
       'Cesium、WebGL、GIS 数据与前端工程。尽量写清楚问题、方案和取舍，而不只是贴代码。',
     writingLink: '全部文章',
-    labEyebrow: '04 · Lab',
+    labEyebrow: '04 // Lab',
     labTitle: '把常用的空间计算，做成顺手的小工具',
     labDesc: '一些不需要后端的小功能。既是给自己用，也顺手展示一下工程实现。',
     labPoints: [
@@ -113,7 +127,7 @@ const copy = {
     moreTitle: '持续补充',
     moreDesc: '更多空间计算与数据生产相关的小工具，会陆续放到这里。',
     moreArrow: 'Stay tuned',
-    aboutEyebrow: '05 · About',
+    aboutEyebrow: '05 // About',
     aboutQuote: '把三维渲染、',
     aboutQuoteAccent: 'GIS 几何与数据生产',
     aboutQuoteAfter:
@@ -137,7 +151,7 @@ const copy = {
       '. I focus on rendering engines, GIS geometry, 3D modeling and HD map data production. Currently a Senior Map Engineer at Amap.',
     ctaWork: 'View case studies',
     ctaWriting: 'Read the writing',
-    capEyebrow: '01 · Capabilities',
+    capEyebrow: '01 // Capabilities',
     capTitle: 'Four problem spaces in 3D',
     capDesc:
       'Rendering, geometry, data and delivery. Not a list of tools, but the problems that keep appearing in spatial systems.',
@@ -168,17 +182,31 @@ const copy = {
         items: ['TypeScript', 'Node.js', 'Tooling', 'Engineering'],
       },
     ],
-    workEyebrow: '02 · Selected Work',
+    toolboxTitle: 'Toolchain',
+    toolboxDesc: 'What I actually reach for, ordered by layer.',
+    toolboxItems: [
+      'C++ / OpenGL',
+      'WebGL / GLSL',
+      'Cesium',
+      'Three.js',
+      'TypeScript',
+      'Node.js',
+      'GDAL / Proj',
+      'Blender',
+      'Shader',
+      'Spatial Index',
+    ],
+    workEyebrow: '02 // Selected Work',
     workTitle: 'Three spatial problem spaces',
     workDesc:
       '3D engines, GIS geometry and HD map data production — publicly shareable approaches, key design decisions and trade-offs.',
     workLink: 'All projects',
-    writingEyebrow: '03 · Writing',
+    writingEyebrow: '03 // Writing',
     writingTitle: 'Notes from the field',
     writingDesc:
       'Cesium, WebGL, GIS data and front-end engineering. I write down the problem, the approach and the trade-offs — not just the code.',
     writingLink: 'All articles',
-    labEyebrow: '04 · Lab',
+    labEyebrow: '04 // Lab',
     labTitle: 'Spatial utilities, built to be useful',
     labDesc: 'Small browser-only tools. Useful for myself, and a quick look at the engineering behind them.',
     labPoints: [
@@ -211,7 +239,7 @@ const copy = {
     moreTitle: 'More coming',
     moreDesc: 'More spatial tools and data-production utilities will land here.',
     moreArrow: 'Stay tuned',
-    aboutEyebrow: '05 · About',
+    aboutEyebrow: '05 // About',
     aboutQuote: 'Rendering, ', aboutQuoteAccent: 'GIS geometry and data production',
     aboutQuoteAfter: ' — thinking about them as one system.',
     aboutLink: 'About me',
@@ -287,6 +315,15 @@ const c = copy[lang];
             </div>
           </article>
         ))}
+        <article class="cap-card cap-card-tools reveal">
+          <span class="cap-num">05</span>
+          <span class="cap-icon"><Icon name="terminal" size={22} /></span>
+          <h3 class="cap-title">{c.toolboxTitle}</h3>
+          <p class="cap-desc">{c.toolboxDesc}</p>
+          <div class="cap-list">
+            {c.toolboxItems.map((tag) => <span class="tag tag-accent">{tag}</span>)}
+          </div>
+        </article>
       </div>
     </div>
   </section>

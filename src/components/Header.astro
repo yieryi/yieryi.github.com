@@ -168,7 +168,7 @@ const isActive = (href: string) => {
 
   const applyTheme = (theme: 'light' | 'dark', persist = false) => {
     document.documentElement.dataset.theme = theme;
-    themeMeta?.setAttribute('content', theme === 'dark' ? '#070b12' : '#f7f8fa');
+    themeMeta?.setAttribute('content', theme === 'dark' ? '#09090b' : '#f4f4f5');
     if (themeToggle) {
       const label =
         theme === 'dark'

@@ -22,7 +22,7 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -86,8 +86,8 @@ li {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #04110e;
+  background: var(--accent-solid);
+  color: #fff;
 }
 
 :focus-visible {
@@ -113,7 +113,7 @@ li {
 }
 
 .section {
-  padding: 112px 0;
+  padding: 104px 0;
 }
 
 .section-sm {
@@ -140,7 +140,7 @@ li {
   align-items: flex-end;
   justify-content: space-between;
   gap: 32px;
-  margin-bottom: 52px;
+  margin-bottom: 48px;
 }
 
 .section-head-copy {
@@ -150,20 +150,21 @@ li {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin-bottom: 16px;
   color: var(--accent-ink);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .eyebrow::before {
-  width: 22px;
-  height: 1px;
-  background: currentColor;
+  width: 6px;
+  height: 6px;
+  background: var(--tech);
+  box-shadow: 0 0 10px var(--tech-border);
   content: "";
 }
 
@@ -179,17 +180,18 @@ li {
 .section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  font-weight: 600;
+  font-size: clamp(1.85rem, 3.2vw, 2.85rem);
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.08;
 }
 
 .section-desc {
-  max-width: 560px;
-  margin-top: 18px;
+  max-width: 580px;
+  margin-top: 16px;
   color: var(--ink-soft);
-  font-size: 1.02rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
 }
 
 .section-dark .section-desc {
@@ -200,15 +202,26 @@ li {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border-bottom: 1px solid currentColor;
-  color: var(--ink);
-  font-size: 0.92rem;
-  font-weight: 600;
+  border-bottom: 0;
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   transition: color var(--fast) var(--ease);
 }
 
 .text-link:hover {
-  color: var(--accent-ink);
+  color: var(--ink);
+}
+
+.text-link svg {
+  transition: transform var(--fast) var(--ease);
+}
+
+.text-link:hover svg {
+  transform: translate(1px, -1px);
 }
 
 .section-dark .text-link,
@@ -216,24 +229,31 @@ li {
   color: var(--accent);
 }
 
+.section-dark .text-link:hover,
+.page-hero .text-link:hover {
+  color: var(--text-on-dark);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 0 22px;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
   border: 1px solid transparent;
   background: transparent;
-  border-radius: 999px;
-  font-size: 0.92rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   transition:
     transform var(--fast) var(--ease),
     background var(--fast) var(--ease),
     border-color var(--fast) var(--ease),
-    color var(--fast) var(--ease);
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
 }
 
 .btn:hover {
@@ -241,12 +261,13 @@ li {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #04110e;
+  background: var(--accent-solid);
+  color: var(--accent-on-solid);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4), 0 8px 24px rgba(37, 99, 235, 0.24);
 }
 
 .btn-primary:hover {
-  background: #6df3d9;
+  background: var(--blue-500);
 }
 
 .btn-ghost {
@@ -281,13 +302,15 @@ li {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 2px 7px;
   border: 1px solid var(--line-light);
-  border-radius: 999px;
-  color: var(--ink-soft);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-mute);
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  line-height: 1.5;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
@@ -297,9 +320,9 @@ li {
 }
 
 .tag-accent {
-  border-color: rgba(12, 133, 116, 0.24);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  border-color: var(--tech-border);
+  background: var(--tech-soft);
+  color: var(--tech);
 }
 
 .mono {
@@ -334,8 +357,8 @@ li {
   z-index: 200;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--accent);
-  color: #04110e;
+  background: var(--accent-solid);
+  color: #fff;
   font-weight: 700;
   transform: translateY(-160%);
   transition: transform var(--fast) var(--ease);
