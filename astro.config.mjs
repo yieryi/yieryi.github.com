@@ -1,3 +1,4 @@
+import staticApps from './scripts/static-apps.mjs';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -9,6 +10,7 @@ export default defineConfig({
     enabled: false,
   },
   integrations: [
+    staticApps(),
     mdx(),
     sitemap({
       filter: (page) => {

@@ -1,0 +1,40 @@
+---
+import {readFileSync} from 'node:fs';
+import type {CollectionEntry} from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {appInfo} from '../../utils/catalog';
+import {localizePath,type Lang} from '../../i18n/utils';
+interface Props {app:CollectionEntry<'apps'>;lang:Lang}
+const {app,lang}=Astro.props;
+const {title,description,github}=appInfo(app,lang);
+const source=readFileSync('src/shaders/'+app.data.shader,'utf8');
+const zh=lang==='zh';
+---
+<BaseLayout {lang} {title} {description}>
+  <section class="container experiment">
+    <a href={localizePath('/lab/',lang)}>← {zh?'实验室':'Lab'}</a>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <canvas aria-label={title} data-fragment={source}></canvas>
+    <p role="alert" hidden>{zh?'无法渲染，请检查 WebGL 支持或着色器代码。':'Unable to render. Check WebGL support and shader code.'}</p>
+    <button data-pause={zh?'暂停':'Pause'} data-play={zh?'播放':'Play'}>{zh?'暂停':'Pause'}</button>
+    {github && <a href={github}>GitHub ↗</a>}
+  </section>
+</BaseLayout>
+<style>
+.experiment{padding-block:clamp(6rem,12vh,10rem) 5rem}
+h1{font-size:clamp(2rem,5vw,4rem);margin:.6em 0 .15em}
+canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;margin:1.4rem 0;background:#071428}
+button{border:1px solid currentColor;border-radius:2rem;padding:.5rem 1.5rem;margin-right:1rem;color:inherit;cursor:pointer;background:transparent}
+</style>
+<script>
+import {runShader} from '../../scripts/shader';
+const canvas=document.querySelector<HTMLCanvasElement>('canvas[data-fragment]')!;
+const button=canvas.parentElement!.querySelector('button')!;
+try{runShader(canvas,button)}catch(error){
+ console.error(error);
+ button.hidden=canvas.hidden=true;
+ canvas.style.display='none';
+ canvas.parentElement!.querySelector<HTMLElement>('[role=alert]')!.hidden=false;
+}
+</script>

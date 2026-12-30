@@ -1,0 +1,144 @@
+---
+import type { Lang } from '../i18n/utils';
+interface Props { lang: Lang; expanded?: boolean }
+const { lang, expanded=false } = Astro.props;
+---
+<div class:list={['workspace',{expanded}]}>
+  <div id="stage">
+    <img id="still" src="/studio/desk.webp" alt={lang==='zh'?'双屏工作台，台灯和咖啡':'Dual monitors, lamp and coffee on a desk'} width="1536" height="1024" fetchpriority="high"/>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <output aria-live="polite"></output>
+  <div class="desk-controls" role="group" aria-label={lang==='zh'?'工作台交互':'Desk controls'}></div>
+</div>
+<script>
+  import '../scripts/desk.js';
+</script>
+<style>
+#stage {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: min(96vw, 102vh, 1160px);
+  aspect-ratio: 1.5;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+canvas,
+#still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#still {
+  object-fit: contain;
+  transition: filter 1s;
+}
+:global(html[data-theme="dark"]) #still {
+  filter: brightness(0.63) saturate(1.35);
+}
+#stage:before,
+#stage:after {
+  content: "";
+  position: absolute;
+  inset: -3% -6%;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 1s;
+}
+#stage:before {
+  background:
+    radial-gradient(ellipse 18% 6% at 38% 84%, #4835274f, transparent),
+    radial-gradient(ellipse 45% 14% at 54% 80%, #65422b33, transparent),
+    radial-gradient(ellipse 17% 4% at 67% 83%, #ad97e652, transparent),
+    radial-gradient(ellipse 30% 8% at 63% 85%, #ffc68259, transparent);
+}
+#stage:after {
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 21% 7% at 38% 84%, #000b, transparent),
+    radial-gradient(ellipse 35% 13% at 60% 82%, #000b, transparent),
+    radial-gradient(ellipse 30% 39% at 69% 43%, #cd64132f, transparent),
+    radial-gradient(ellipse 22% 34% at 41% 37%, #00688325, transparent);
+}
+:global(html[data-theme="dark"]) #stage:after {
+  opacity: 1;
+}
+:global(html[data-theme="dark"]) #stage:before {
+  opacity: 0;
+}
+
+.workspace {
+  width: 56%;
+  position: relative;
+}
+#stage {
+  width: 104%;
+  margin: -1% -2%;
+}
+output {
+  display: block;
+  position: absolute;
+  top: 103%;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.03em;
+}
+.desk-controls {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+.desk-controls:focus-within,
+.expanded .desk-controls {
+  width: 100%;
+  height: auto;
+  clip-path: none;
+  bottom: 0;
+  background: var(--paper);
+  z-index: 1;
+}
+.desk-controls :global(button) {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+.desk-controls :global(button.active) {
+  background: var(--signal-soft);
+  color: var(--accent-ink);
+}
+.expanded {
+  width: min(90%, 88vh, 950px);
+  margin: 0 auto;
+}
+.expanded output,
+.expanded .desk-controls {
+  position: static;
+  margin: 15px auto;
+}
+@media (max-width: 659px) {
+  .workspace {
+    width: min(98%, 480px);
+    margin: 24px auto 0;
+  }
+  .expanded {
+    width: 100%;
+  }
+  .desk-controls :global(button) {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+}
+</style>

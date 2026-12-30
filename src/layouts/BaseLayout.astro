@@ -3,6 +3,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/layout.css';
 import '../styles/content.css';
+import '../styles/studio.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchDialog from '../components/SearchDialog.astro';
@@ -17,6 +18,7 @@ interface Props {
   noIndex?: boolean;
   bodyClass?: string;
   lang?: Lang;
+  seriesPaths?: {zh:string; en:string};
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -24,7 +26,7 @@ const {
   lang = getLangFromUrl(Astro.url),
   title,
   description = lang === 'zh' ? site.description : site.descriptionEn,
-  image = '/og/default.png',
+  image = '/studio/glass.webp',
   type = 'website',
   noIndex = false,
   bodyClass = '',
@@ -38,24 +40,20 @@ const displayName = lang === 'zh' ? site.name : site.nameEn;
 const pageTitle = title ? `${title} · ${displayName}` : `${displayName} · ${role}`;
 const canonical = new URL(Astro.url.pathname, siteUrl);
 const ogImage = new URL(image, siteUrl);
-const alternates = alternatePaths(Astro.url.pathname);
+const alternates = Astro.props.seriesPaths ?? alternatePaths(Astro.url.pathname);
 const keywords = lang === 'zh' ? site.keywords : site.keywordsEn;
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  alternateName: site.handle,
+  alternateName: [site.nameEn, site.handle],
   url: site.url,
-  jobTitle: lang === 'zh' ? '高级地图工程师' : 'Senior Map Engineer',
-  worksFor: {
-    '@type': 'Organization',
-    name: lang === 'zh' ? '高德' : 'Amap',
-  },
+  jobTitle: role,
   description: lang === 'zh' ? site.description : site.descriptionEn,
   sameAs: [site.github],
   knowsAbout: [
-    '3D Rendering Engine',
+    'AI agents', 'Computer vision', '3D Rendering Engine',
     'WebGL',
     'Cesium',
     'GIS Geometry',
@@ -77,13 +75,13 @@ const structuredData = [personSchema, websiteSchema, ...(Array.isArray(schema) ?
 ---
 
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-theme="dark">
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="dark light" />
-    <meta id="theme-color-meta" name="theme-color" content="#09090b" />
+    <meta id="theme-color-meta" name="theme-color" content="#0b101a" />
     <link
       rel="preload"
       href="/fonts/inter-latin.woff2"
@@ -100,8 +98,7 @@ const structuredData = [personSchema, websiteSchema, ...(Array.isArray(schema) ?
     />
     <script is:inline>
       (() => {
-        // Dark is the default look; the toggle can still opt into light.
-        let theme = 'dark';
+        let theme = 'light';
         try {
           const saved = localStorage.getItem('wangkang-theme');
           if (saved === 'light' || saved === 'dark') theme = saved;
@@ -111,7 +108,7 @@ const structuredData = [personSchema, websiteSchema, ...(Array.isArray(schema) ?
         document.documentElement.dataset.theme = theme;
         document.documentElement.classList.add('has-js');
         const meta = document.getElementById('theme-color-meta');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#09090b' : '#f4f4f5');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b101a' : '#ffffff');
       })();
     </script>
     <noscript>
@@ -145,8 +142,8 @@ const structuredData = [personSchema, websiteSchema, ...(Array.isArray(schema) ?
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="960" />
+    <meta property="og:image:height" content="540" />
     <meta property="og:image:alt" content={pageTitle} />
     <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -160,7 +157,7 @@ const structuredData = [personSchema, websiteSchema, ...(Array.isArray(schema) ?
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">{t('common.skip')}</a>
-    <Header lang={lang} />
+    <Header lang={lang} switchHref={lang==='zh'?alternates.en:alternates.zh} />
     <main id="main">
       <slot />
     </main>
@@ -199,20 +196,20 @@ const structuredData = [personSchema, websiteSchema, ...(Array.isArray(schema) ?
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'copy-code';
-        button.textContent = '复制';
-        button.setAttribute('aria-label', '复制代码');
+        button.textContent = document.documentElement.lang === 'en' ? 'Copy' : '复制';
+        button.setAttribute('aria-label', button.textContent);
         wrap.appendChild(button);
 
         button.addEventListener('click', async () => {
           const code = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
           try {
             await navigator.clipboard.writeText(code);
-            button.textContent = '已复制';
+            button.textContent = document.documentElement.lang === 'en' ? 'Copied' : '已复制';
           } catch {
-            button.textContent = '复制失败';
+            button.textContent = document.documentElement.lang === 'en' ? 'Copy failed' : '复制失败';
           }
           window.setTimeout(() => {
-            button.textContent = '复制';
+            button.textContent = document.documentElement.lang === 'en' ? 'Copy' : '复制';
           }, 1600);
         });
       });

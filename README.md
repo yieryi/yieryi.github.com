@@ -1,16 +1,16 @@
-# 萧安 · XIAO AN · 三维地理空间工程师
+# 王康 · 萧安
 
-个人技术主页，记录三维渲染引擎、GIS 几何计算、三维建模与高精地图数据生产的工程实践。目前在 高德 担任 高级地图工程师。
+个人技术主页，记录 AI 应用、图形学与三维地图实践。
 
 - 线上地址：<https://yieryi.github.io>
-- 技术栈：Astro + MDX + 原生 CSS + Three.js（首屏按需加载）
+- 技术栈：Astro + MDX + 原生 CSS + WebGL
 - 双语：中文默认 `/`，英文 `/en/`，Header 可切换
-- 主题：日间 / 夜间切换，首次跟随系统，选择持久化
+- 主题：日间 / 夜间切换，默认日间，选择持久化
 - 部署：`astro` 源码 → GitHub Actions → `main` 部署产物 → GitHub Pages
 
 ## 本地开发
 
-需要 [Bun](https://bun.sh/) 1.1+。
+推荐 Node.js 24 和 [Bun](https://bun.sh/) 1.1+。
 
 ```bash
 bun install
@@ -23,7 +23,12 @@ bun run check:links # 构建后检查内部链接和静态资源
 
 ## 内容维护
 
+[文章、项目、App 和 Shader 的完整发布流程](./docs/PUBLISHING.md)
+
 ```bash
+bun run verify       # 类型、构建和链接检查
+bun run new:app      # 登记应用，带 --shader 时生成 GLSL 模板
+bun run import:app --name my-app --source ../my-app/dist
 bun run new:post     # 新建文章
 bun run new:project  # 新建项目案例
 ```

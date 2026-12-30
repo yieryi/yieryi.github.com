@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Desk from '../Desk.astro';
+import type { Lang } from '../../i18n/utils';
+interface Props { lang:Lang }
+const {lang} = Astro.props;
+const title = lang==='zh'?'数字工作台':'Digital desk';
+---
+<BaseLayout lang={lang} title={title}>
+  <div class="container desk-lab">
+    <h1>{title}</h1>
+    <Desk lang={lang} expanded />
+  </div>
+</BaseLayout>

@@ -1,11 +1,11 @@
 const ogByCategory: Record<string, string> = {
-  Cesium: '/og/cesium.png',
-  GIS: '/og/gis.png',
-  前端工程: '/og/frontend.png',
-  'Frontend Engineering': '/og/frontend.png',
+  Cesium: '/studio/earth.webp',
+  GIS: '/studio/map.webp',
+  前端工程: '/studio/glass.webp',
+  'Frontend Engineering': '/studio/glass.webp',
 };
 
 export function ogImageForCategory(category?: string): string {
-  if (!category) return '/og/default.png';
-  return ogByCategory[category] ?? '/og/default.png';
+  if (!category) return '/studio/glass.webp';
+  return ogByCategory[category] ?? '/studio/glass.webp';
 }

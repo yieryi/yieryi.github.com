@@ -1,0 +1,11 @@
+title: 流动等高线
+titleEn: Drifting contours
+description: 移动指针，观察虚拟地形的坡度与等高线密度如何变化。
+descriptionEn: Move the pointer to reshape the terrain and see contour spacing change.
+category: 图形学
+categoryEn: Graphics
+tags: [GLSL, WebGL, GIS]
+cover: /studio/terrain.svg
+shader: contours.frag
+order: 4
+status: experimental

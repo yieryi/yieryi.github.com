@@ -12,8 +12,8 @@ const { lang } = Astro.props;
 const copy = {
   zh: {
     eyebrow: 'Downloads · Resources',
-    title: '一些可以直接拿走的东西。',
-    desc: '示例数据、演示视频和工具索引。文件尽量保持小而有用；较大的资源后续会放到 GitHub Releases。',
+    title: '资源下载',
+    desc: '示例数据、演示视频和工具索引。',
     meta: ['个资源', 'GeoJSON / JSON / MP4', '持续更新'],
     sectionEyebrow: '01 // Files',
     sectionTitle: '资源列表',
@@ -27,8 +27,8 @@ const copy = {
   },
   en: {
     eyebrow: 'Downloads · Resources',
-    title: 'A few things you can take with you.',
-    desc: 'Sample data, demo videos and a tool index. Files are kept small and useful; larger assets will move to GitHub Releases.',
+    title: 'Downloads',
+    desc: 'Sample data, demo videos and tools.',
     meta: ['resources', 'GeoJSON / JSON / MP4', 'Continuously updated'],
     sectionEyebrow: '01 // Files',
     sectionTitle: 'Resources',
@@ -50,13 +50,13 @@ const c = copy[lang];
   title={lang === 'zh' ? '下载' : 'Downloads'}
   description={
     lang === 'zh'
-      ? '萧安（WANGKANG）的示例数据、Cesium 演示视频与工具资源下载。'
-      : 'Download XIAO AN (WANGKANG)’s sample data, Cesium demo videos and tool resources.'
+      ? '王康（萧安）的示例数据、Cesium 演示视频与工具资源下载。'
+      : 'Download Wang Kang’s sample data, Cesium demo videos and tool resources.'
   }
 >
   <section class="page-hero">
     <div class="container page-hero-inner">
-      <span class="eyebrow">{c.eyebrow}</span>
+
       <h1>{c.title}</h1>
       <p>{c.desc}</p>
       <div class="page-hero-meta">

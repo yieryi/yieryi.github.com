@@ -40,8 +40,8 @@ const totalMinutes = posts.reduce((sum, post) => sum + readingTime(post.body), 0
 const copy = {
   zh: {
     eyebrow: 'Writing · Notes & Engineering',
-    title: '写清楚问题，<br />比秀技术更重要。',
-    desc: 'Cesium、WebGL、GIS 数据与前端工程。记录问题、方案和取舍，尽量让后来的人少踩一次坑。',
+    title: '文章',
+    desc: '记录三维地图、图形渲染和前端开发中遇到的问题与解法。',
     articles: '篇文章',
     series: '个系列',
     categories: '个分类',
@@ -56,8 +56,8 @@ const copy = {
   },
   en: {
     eyebrow: 'Writing · Notes & Engineering',
-    title: 'Clarity beats<br />technical flex.',
-    desc: 'Cesium, WebGL, GIS data and front-end engineering. I write down the problem, the approach and the trade-offs.',
+    title: 'Writing',
+    desc: 'Notes on rendering, maps and building for the web.',
     articles: 'articles',
     series: 'series',
     categories: 'categories',
@@ -81,14 +81,14 @@ const readingLabel = c.reading.replace('{n}', String(Math.max(10, Math.round(tot
   title={lang === 'zh' ? '文章' : 'Writing'}
   description={
     lang === 'zh'
-      ? '萧安（WANGKANG）的技术文章：Cesium、WebGL、GIS 几何计算、高精地图与三维数据生产。'
-      : 'XIAO AN (WANGKANG) — notes on Cesium, WebGL, GIS geometry, HD maps and 3D data production.'
+      ? '王康（萧安）的技术文章：Cesium、WebGL、GIS 几何计算、高精地图与三维数据生产。'
+      : 'Wang Kang — notes on Cesium, WebGL, GIS geometry, HD maps and 3D data production.'
   }
-  image="/og/writing.png"
+  image="/studio/earth.webp"
 >
   <section class="page-hero">
     <div class="container page-hero-inner">
-      <span class="eyebrow">{c.eyebrow}</span>
+
       <h1 set:html={c.title} />
       <p>{c.desc}</p>
       <div class="page-hero-meta">

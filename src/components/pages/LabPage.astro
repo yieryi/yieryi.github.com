@@ -1,4 +1,5 @@
 ---
+import AppList from '../AppList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../Icon.astro';
 import { localizePath, type Lang } from '../../i18n/utils';
@@ -12,8 +13,8 @@ const { lang } = Astro.props;
 const copy = {
   zh: {
     eyebrow: 'Lab · Spatial Utilities',
-    title: '把常用的空间计算，<br />做成顺手的小工具。',
-    desc: '不需要后端，打开就能用。坐标转换和瓦片计算是日常最常碰到的两件事，先把它们做好，后面再补 GeoJSON 校验、模型查看器之类的功能。',
+    title: '实验室',
+    desc: '可以直接打开的应用、地图工具和 Cesium 示例。',
     tags: ['Coordinate', 'Tile', 'Cesium', 'Client-side only'],
     coordTitle: '坐标转换',
     coordDesc: 'WGS84 / GCJ02 / BD09 互转，纯前端计算，适合快速核对数据。',
@@ -51,8 +52,8 @@ const copy = {
   },
   en: {
     eyebrow: 'Lab · Spatial Utilities',
-    title: 'Spatial utilities,<br />built to be useful.',
-    desc: 'No backend required. Coordinate conversion and tile math are the two things I reach for most, so they come first. GeoJSON validation and a model viewer are next.',
+    title: 'Lab',
+    desc: 'Interactive apps, mapping tools and Cesium demos.',
     tags: ['Coordinate', 'Tile', 'Cesium', 'Client-side only'],
     coordTitle: 'Coordinate conversion',
     coordDesc: 'WGS84 / GCJ02 / BD09 conversion, entirely client-side — useful for a quick check.',
@@ -105,23 +106,22 @@ const messages = {
   title="Lab"
   description={
     lang === 'zh'
-      ? '萧安（WANGKANG）的空间计算小工具：WGS84 / GCJ02 / BD09 坐标转换，XYZ / TMS 瓦片计算，Cesium 示例索引。'
-      : 'XIAO AN (WANGKANG)’s spatial utilities: WGS84 / GCJ02 / BD09 coordinate conversion, XYZ / TMS tile math and a Cesium demo index.'
+      ? '王康（萧安）的空间计算小工具：WGS84 / GCJ02 / BD09 坐标转换，XYZ / TMS 瓦片计算，Cesium 示例索引。'
+      : 'Wang Kang’s spatial utilities: WGS84 / GCJ02 / BD09 coordinate conversion, XYZ / TMS tile math and a Cesium demo index.'
   }
 >
   <section class="page-hero">
     <div class="container page-hero-inner">
-      <span class="eyebrow">{c.eyebrow}</span>
+
       <h1 set:html={c.title} />
       <p>{c.desc}</p>
-      <div class="page-hero-meta">
-        {c.tags.map((tag) => <span class="tag tag-dark">{tag}</span>)}
-      </div>
+
     </div>
   </section>
 
   <section class="page-body">
     <div class="container">
+      <AppList lang={lang} />
       <div class="lab-grid">
         <section class="tool-panel reveal" id="coordinate">
           <h2>{c.coordTitle}</h2>

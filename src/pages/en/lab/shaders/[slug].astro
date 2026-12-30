@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import ShaderPage from '../../../../components/pages/ShaderPage.astro';
+export async function getStaticPaths(){
+ return (await getCollection('apps',({data})=>!data.draft && !!data.shader)).map(app=>({params:{slug:app.id},props:{app}}));
+}
+---
+<ShaderPage lang="en" app={Astro.props.app} />

@@ -34,19 +34,25 @@ const stack = stackRaw
   .split(/[,，]/)
   .map((item) => item.trim())
   .filter(Boolean);
-const cover = await prompt.ask('封面类型 engine / gis / map / data', 'engine', getFlag('cover'));
+const cover = await prompt.ask('封面路径或 engine / gis / map / data', 'engine', getFlag('cover'));
 const order = await prompt.ask('排序（数字越小越靠前）', '99', getFlag('order'));
 
 const stackYaml = `[${stack.map((item) => JSON.stringify(item)).join(', ')}]`;
-const coverValue = ['engine', 'gis', 'map', 'data'].includes(cover) ? cover : 'engine';
+if (!Number.isFinite(Number(order))) throw Error('排序应为数字');
+const optional = ['category', 'url', 'github', 'titleEn', 'summaryEn']
+  .filter((key) => getFlag(key))
+  .map((key) => key + ': ' + JSON.stringify(getFlag(key)))
+  .join('\n');
 
 const content = `---
 title: ${JSON.stringify(title)}
 summary: ${JSON.stringify(summary)}
 stack: ${stackYaml}
-order: ${Number(order) || 99}
-cover: ${coverValue}
-featured: false
+order: ${Number(order)}
+cover: ${JSON.stringify(cover)}
+featured: ${getFlag('featured') === 'true'}
+draft: true
+${optional}
 ---
 
 > 说明：本文仅描述公开可说的技术方向与个人贡献，不包含公司数据、内部截图或未公开指标。
@@ -66,7 +72,7 @@ const dir = new URL('../src/content/projects/', import.meta.url);
 await mkdir(dir, { recursive: true });
 const file = new URL(`${slug}.mdx`, dir);
 
-if (existsSync(file)) {
+if (existsSync(file) || existsSync(new URL(`${slug}.md`, dir))) {
   console.error(`文件已存在：src/content/projects/${slug}.mdx`);
   prompt.close();
   process.exit(1);
@@ -76,4 +82,4 @@ await writeFile(file, content, 'utf8');
 prompt.close();
 
 console.log(`\n已创建：src/content/projects/${slug}.mdx`);
-console.log('完成后运行：bun run check && bun run dev\n');
+console.log('写完后设置 draft: false，再运行 bun run verify\n');

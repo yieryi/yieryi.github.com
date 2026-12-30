@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { seriesHref,postSeries } from '../../utils/content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WritingRow from '../WritingRow.astro';
 import { localizePath, type Lang } from '../../i18n/utils';
@@ -15,6 +16,7 @@ const { series, posts, lang } = Astro.props;
 
 <BaseLayout
   lang={lang}
+  seriesPaths={{zh:seriesHref(postSeries(posts[0],'zh') ?? series,'zh'), en:seriesHref(postSeries(posts[0],'en') ?? series,'en')}}
   title={lang === 'zh' ? `系列：${series}` : `Series: ${series}`}
   description={
     lang === 'zh'

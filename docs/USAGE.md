@@ -1,18 +1,10 @@
 # 萧安（WANGKANG）个人站使用说明
 
-> 适用版本：Astro 7 重构版（`astro` 分支）
-> 最后更新：2026-11-12
->
-> 当前状态：中英双语 + 日夜主题已完成，并已上线 <https://yieryi.github.io>。源码在 `astro`，部署产物在 `main`，旧站备份在 `legacy-jekyll`。
->
-> 日常写作、加项目、加下载、发布上线，看这一份就够了。
-> 设计与重构背景见 [`REFACTOR_PLAN.md`](./REFACTOR_PLAN.md)。
-
----
+> 新增内容请先看 [文章、项目、App 和 Shader 发布指南](./PUBLISHING.md)。
 
 ## 1. 环境要求
 
-- [Bun](https://bun.sh/) 1.1+（项目使用 Bun，不依赖 Node）
+- [Bun](https://bun.sh/) 1.1+ 和 Node.js 24
 - Git
 - 可选：VS Code + Astro 插件
 
@@ -57,7 +49,10 @@ src/
   data/site.ts         主标识、当前角色、联系方式、导航
   data/downloads.ts    下载资源注册表
   data/legacy.ts       旧站 URL 重定向（补充项）
-  scripts/hero/        首屏数字地形场景（模块化）
+  scripts/desk.js      首屏工作台交互
+  content/apps/        应用配置
+  shaders/             实验室着色器
+  data/home.ts         首页文案和数量
   pages/               路由
   components/          组件
   styles/              全局样式
@@ -123,7 +118,7 @@ featured: false
 | `tags` | 否 | 标签数组 |
 | `cover` | 否 | 封面图路径，例如 `/assets/images/...` |
 | `draft` | 否 | `true` 时不在生产构建中展示 |
-| `featured` | 否 | `true` 时优先出现在首页/列表 |
+| `featured` | 否 | `true` 为保留字段，首页文章仍按日期排列 |
 | `legacy` | 否 | 旧站路径，自动生成跳转页 |
 
 ### 4.3 插入图片
@@ -227,11 +222,7 @@ featured: false
 ……
 ```
 
-`cover` 可选值：`engine` / `gis` / `map` / `data`，对应内置的抽象封面。
-
-英文项目正文放在 `src/content/projects-en/`，文件名 slug 与中文项目一致。英文页会读取这个集合，中文页读取 `src/content/projects/`。
-
-**隐私与合规提醒**：项目案例只写公开可说的技术方法、架构和工程思路；不要放详细公司历史、任职时间、未公开数据、内部截图或真实指标。当前角色可按需公开。页面会自动带“已脱敏”提示。
+项目命令默认创建草稿。发布时将 draft 改为 false。封面、展示顺序、英文回退及在线应用见 [发布指南](./PUBLISHING.md)。
 
 ## 6. 新增下载资源
 
@@ -272,43 +263,9 @@ shasum -a 256 public/downloads/your-file.zip
 
 把结果填到 `sha256` 字段，页面会展示。
 
-## 7. 修改个人信息 / 导航
+## 7. 修改个人信息和导航
 
-编辑 `src/data/site.ts`：
-
-```ts
-export const site = {
-  name: '萧安',
-  nameEn: 'XIAO AN',
-  handle: 'WANGKANG',
-  role: '三维地理空间工程师',
-  currentRole: '高德 · 高级地图工程师',
-  email: 'kang_wang163@163.com',
-  wechat: 'i4vanky',
-  github: 'https://github.com/yieryi',
-  url: 'https://yieryi.github.io',
-  nav: [
-    { label: 'Work', href: '/work/' },
-    { label: 'Writing', href: '/writing/' },
-    { label: 'Lab', href: '/lab/' },
-    { label: 'Downloads', href: '/downloads/' },
-    { label: 'About', href: '/about/' },
-  ],
-}
-```
-
-- 改英文角色：`roleEn`
-- 改当前角色：`currentRole` / `currentRoleEn`
-- 改邮箱/微信：`email` / `wechat`
-- 改英文简介：`descriptionEn`
-- 改导航：调整 `nav` 数组（Header/Footer 会按语言自动加 `/en` 前缀并翻译标签）
-- 改首页文案：`src/components/pages/HomePage.astro`
-- 改页脚：`src/components/Footer.astro`
-- 改关于页：`src/components/pages/AboutPage.astro`
-- 改项目页：`src/components/pages/ProjectPage.astro`
-- 改下载页：`src/components/pages/DownloadsPage.astro`
-
-**隐私约定**：站点不展示简历或详细履历/任职时间线；仅公开当前角色「高德 · 高级地图工程师」。邮箱/微信仅用于合作交流；新增项目/文章时不要写入其他公司历史或未公开信息。
+站点身份、描述与导航在 `src/data/site.ts`，首页介绍在 `src/data/home.ts`，经历在 `src/components/pages/AboutPage.astro`。
 
 ## 8. 中英双语与主题
 
@@ -335,14 +292,7 @@ seriesEn: Frontend Fundamentals
 
 ### 8.2 主题
 
-- 默认深色（极客科技风）；首次访问不再跟随系统，Header 的月亮/太阳按钮切换日夜主题。
-- 选择会写入 `localStorage` 的 `wangkang-theme`，刷新后保持；浅色是可选主题。
-- 日间：浅 Zinc 纸面 + 深色文字，首屏/页面 Hero 为浅色技术图；Header/Footer 仍保持深色。
-- 夜间：`#09090b` 画布 + `#fafafa` 文字，首屏为深色数字地形。
-- 颜色令牌在 `src/styles/tokens.css`：`--canvas`、`--surface`、`--border`、`--text-1`、`--signal`、`--tech` 等；旧 token（`--paper`、`--ink`、`--accent`）作为兼容别名保留。
-- 新增组件优先使用新语义 token；需要浮在深色表面上的组件，使用 `--line-dark` / `--text-on-dark` 系列，避免浅色主题下边框过亮。
-- 3D 场景配色在 `src/scripts/hero/palette.ts` 中，通过 `MutationObserver` 监听 `data-theme` 自动切换。
-- 设计原则、组件规则和取舍见 [`DESIGN_GEEK_TECH.md`](./DESIGN_GEEK_TECH.md)。
+首次访问默认日间，切换后写入 localStorage 的 wangkang-theme。配色见 src/styles/studio.css。
 
 ### 8.3 检查两种模式
 
@@ -359,47 +309,13 @@ bun run check:links
 - 移动端 390px 下检查 Header 是否溢出
 - 搜索在中文页只返回中文条目，在英文页只返回英文条目
 
-## 9. OG 图与分享卡片
+## 9. 分享图片
 
-- 默认 OG 图：`public/og/default.png`
-- 分类 OG 图：`public/og/cesium.png`、`gis.png`、`frontend.png`
-- 项目/写作列表：`project.png`、`writing.png`
-- 文章会按分类自动选择 OG 图，项目页使用 `project.png`。
-- 新增分类时，在 `src/utils/og.ts` 里补映射；没有映射会回退到默认图。
-- 图片尺寸统一为 1200 × 630。
+文章分类图片由 `src/utils/og.ts` 管理。
 
-## 10. 首页 3D 说明
+## 10. 首页工作台
 
-> 首屏为「全屏数字地形」。详细方案、决策和待验证问题见 [`HERO_3D_PLAN.md`](./HERO_3D_PLAN.md)。
-
-- 容器：`src/components/HeroScene.astro`
-- 入口：`src/scripts/hero/index.ts`
-- 模块：
-  - `terrain.ts`：程序化 heightfield（120 × 120）、雪线/岩石/雪地颜色、加宽河谷、世界高度等高线
-  - `river.ts`：河谷水面、流动高光，远端淡入雾色
-  - `sky.ts`：渐变天空、日/月、星点
-  - `birds.ts`：桌面端 16 只鸟群，随机巡航并跟随鼠标；移动端不显示
-  - `camera.ts`：`rotate_forward` 固定循环 + 地形高度安全距离
-  - `trail.ts`：鼠标等高线拖尾
-  - `palette.ts`：日/夜配色
-  - `quality.ts`：桌面/移动端画质档
-- 视觉：风格化数字地形，不是写实喜马拉雅；地形与河流一直延伸到远景雾中，不会在谷口外截断；首屏全屏铺满，文字在左侧渐变遮罩上。
-- 相机：约 15 秒 `rotate_forward` 循环，位于谷口外河谷中心线上方，俯看河道，固定注视点，无用户相机控制。
-- 交互：桌面端鼠标移动产生等高线笔触，约 1 秒消散；鸟群会以 boids 方式向鼠标位置聚拢跟随，鼠标停止约 2.4 秒后回到随机巡航。触屏不启用。
-- 移动端：仍然渲染 3D，但降低地形精度、星点和 DPR；不显示鸟群，避免拥挤。
-- 主题：日/夜共享同一场景，只切换光照、天空、地形、水面和鸟群颜色。
-- 性能：动态加载、离开视口暂停、DPR 上限、低多边形、无后处理。
-- 容错：首次渲染成功后隐藏 CSS 山脊兜底；WebGL context 丢失时先显示模糊雾化兜底，3.2 秒内未恢复会自动换新 canvas 重建场景；初始化失败最多重试 3 次；只有 WebGL 完全不可用或重建失败时才长期显示静态兜底。
-
-可调参数：
-
-- 相机位置/幅度/周期：`src/scripts/hero/camera.ts`
-- 地形高度/河谷/雪线：`src/scripts/hero/terrain.ts`
-- 河面宽度/水流：`src/scripts/hero/river.ts`
-- 鸟群数量/巡航范围/跟随强度：`src/scripts/hero/birds.ts`、`src/scripts/hero/quality.ts`
-- 配色：`src/scripts/hero/palette.ts`
-- 画质：`src/scripts/hero/quality.ts`
-- 拖尾寿命/线宽：`src/scripts/hero/trail.ts`
+组件为 `src/components/Desk.astro`，交互与着色器在 src/scripts 下的 desk.js、desk.vert 和 desk.frag，静态资源在 public/studio。
 
 ## 11. 站内搜索
 
@@ -516,7 +432,7 @@ GitHub Pages 会重新发布旧站。也可以在 Pages 设置里把 Source 临�
 ### Q4：3D 首屏不显示？
 
 - 检查浏览器是否禁用 WebGL
-- 检查控制台是否有 Three.js 加载错误
+- 检查控制台是否有 WebGL 或着色器错误
 - 页面本身有静态兜底，不影响阅读
 - 本地 `bun run dev` 下如果热更新异常，重启 dev server
 

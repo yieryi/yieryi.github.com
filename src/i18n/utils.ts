@@ -25,34 +25,11 @@ export function stripLocale(pathname: string): string {
   return pathname;
 }
 
-const seriesPairs = [
-  { zh: 'Cesium 实战', en: 'Cesium in Practice' },
-  { zh: '前端基础', en: 'Frontend Fundamentals' },
-  { zh: 'GIS 数据与工具', en: 'GIS Data & Tools' },
-];
-
 export function switchLangPath(pathname: string, lang: Lang): string {
   const stripped = stripLocale(pathname);
 
   if (stripped === '/404/' || stripped === '/404.html') {
     return lang === 'zh' ? '/404.html' : '/en/404/';
-  }
-
-  let decoded = stripped;
-  try {
-    decoded = decodeURIComponent(stripped);
-  } catch {
-    // Keep the original path if it is not valid percent-encoding.
-  }
-
-  const seriesMatch = decoded.match(/^\/writing\/series\/(.+)\/$/);
-  if (seriesMatch) {
-    const name = seriesMatch[1];
-    const pair = seriesPairs.find((item) => item.zh === name || item.en === name);
-    if (pair) {
-      const target = lang === 'zh' ? pair.zh : pair.en;
-      return localizePath(`/writing/series/${encodeURIComponent(target)}/`, lang);
-    }
   }
 
   return localizePath(stripped, lang);

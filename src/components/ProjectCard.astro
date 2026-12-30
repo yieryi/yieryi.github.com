@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import CoverArt from './CoverArt.astro';
+import { coverFor } from '../utils/catalog';
 import Icon from './Icon.astro';
 import { localizePath, type Lang } from '../i18n/utils';
 
@@ -17,7 +17,7 @@ const summary = lang === 'en' ? (data.summaryEn ?? data.summary) : data.summary;
 
 <article class="project-card">
   <a href={localizePath(`/work/${project.id}/`, lang)}>
-    <CoverArt variant={data.cover} label={data.stack.slice(0, 2).join(' / ')} />
+    <div class="cover-art"><img class="studio-cover" src={coverFor(data.cover)} alt="" /></div>
     <div class="project-card-body">
       <div class="project-meta">
         <span>{data.stack[0]}</span>
@@ -26,7 +26,7 @@ const summary = lang === 'en' ? (data.summaryEn ?? data.summary) : data.summary;
       <h3 class="project-title">{title}</h3>
       <p class="project-summary">{summary}</p>
       <div class="project-stack">
-        {data.stack.slice(0, 4).map((item) => <span class="tag">{item}</span>)}
+        {[...(data.category?[data.category]:[]),...data.stack].slice(0, 4).map((item) => <span class="tag">{item}</span>)}
       </div>
       <span class="project-arrow">
         {lang === 'zh' ? '查看案例' : 'View case study'}

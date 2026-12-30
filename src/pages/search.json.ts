@@ -1,16 +1,15 @@
+import { site } from '../data/site';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { postTitle, postDescription, postCategory } from '../utils/content';
 import { localizePath } from '../i18n/utils';
 import { tagLabel } from '../i18n/tags';
 
+import { projectsFor, projectInfo, appsFor } from '../utils/catalog';
 export const GET: APIRoute = async () => {
   const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
-  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-  const projectsEn = (await getCollection('projectsEn')).sort((a, b) => a.data.order - b.data.order);
-
   const postEntries = (['zh', 'en'] as const).flatMap((lang) =>
     posts.map((post) => {
       const category = postCategory(post, lang);
@@ -21,35 +20,41 @@ export const GET: APIRoute = async () => {
         href: localizePath(`/writing/${post.id}/`, lang),
         type: 'article' as const,
         date: post.data.date.toISOString().slice(0, 10),
-        tags: [category, ...post.data.tags.filter((tag) => tag !== post.data.category).map((tag) => tagLabel(tag, lang))],
+        tags: [
+          category,
+          ...post.data.tags
+            .filter((tag) => tag !== post.data.category)
+            .map((tag) => tagLabel(tag, lang)),
+        ],
       };
     }),
   );
 
-  const projectEntries = [
-    ...projects.map((project) => ({
-      lang: 'zh' as const,
-      title: project.data.title,
-      description: project.data.summary,
-      href: `/work/${project.id}/`,
-      type: 'project' as const,
-      tags: project.data.stack,
-    })),
-    ...projectsEn.map((project) => ({
-      lang: 'en' as const,
-      title: project.data.title,
-      description: project.data.summary,
-      href: `/en/work/${project.id}/`,
-      type: 'project' as const,
-      tags: project.data.stack,
-    })),
-  ];
+  const projectEntries = (
+    await Promise.all(
+      (['zh', 'en'] as const).map(async (lang) => {
+        const projects = (await projectsFor(lang)).map((p) => projectInfo(p, lang));
+        const apps = (await appsFor(lang)).map((app) => ({
+          ...app,
+          tags: [app.category, ...app.tags],
+        }));
+        return [...projects, ...apps].map(({ title, description, href, tags }) => ({
+          lang,
+          title,
+          description,
+          href,
+          tags,
+          type: 'project' as const,
+        }));
+      }),
+    )
+  ).flat();
 
   const pageEntries = [
     {
       lang: 'zh' as const,
       title: '首页',
-      description: '萧安 · 三维地理空间工程师，目前在 高德 担任 高级地图工程师。',
+      description: site.description,
       href: '/',
       type: 'page' as const,
       tags: ['WANGKANG'],
@@ -57,7 +62,7 @@ export const GET: APIRoute = async () => {
     {
       lang: 'en' as const,
       title: 'Home',
-      description: 'XIAO AN · 3D Geospatial Engineer, currently a Senior Map Engineer at Amap.',
+      description: site.descriptionEn,
       href: '/en/',
       type: 'page' as const,
       tags: ['WANGKANG'],
@@ -96,16 +101,16 @@ export const GET: APIRoute = async () => {
     },
     {
       lang: 'zh' as const,
-      title: 'About · 关于萧安',
-      description: '三维地理空间工程师，目前在 高德 担任 高级地图工程师，关注三维渲染、GIS 与高精地图数据生产。',
+      title: 'About · 关于王康',
+      description: site.description,
       href: '/about/',
       type: 'page' as const,
       tags: ['方向', 'GitHub'],
     },
     {
       lang: 'en' as const,
-      title: 'About · XIAO AN',
-      description: '3D geospatial engineer, currently a Senior Map Engineer at Amap, focused on rendering, GIS and HD map data production.',
+      title: 'About · Wang Kang',
+      description: site.descriptionEn,
       href: '/en/about/',
       type: 'page' as const,
       tags: ['Focus', 'GitHub'],

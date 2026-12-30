@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CoverArt from '../CoverArt.astro';
+import { coverFor } from '../../utils/catalog';
 import Icon from '../Icon.astro';
 import { site } from '../../data/site';
 import { localizePath, type Lang } from '../../i18n/utils';
@@ -71,7 +71,7 @@ const articleSchema = {
   lang={lang}
   title={title}
   description={summary}
-  image="/og/project.png"
+  image={coverFor(data.cover)}
   type="article"
   schema={articleSchema}
 >
@@ -88,6 +88,10 @@ const articleSchema = {
         <h1>{title}</h1>
         <p class="project-hero-summary">{summary}</p>
 
+        {(data.url || data.github) && <div class="page-hero-meta">
+          {data.url && <a class="text-link" href={data.url}>{lang==='zh'?'在线体验':'Live demo'} ↗</a>}
+          {data.github && <a class="text-link" href={data.github}>GitHub ↗</a>}
+        </div>}
         <dl class="project-hero-meta" style="grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);">
           <div>
             <dt>{c.stack}</dt>
@@ -95,12 +99,12 @@ const articleSchema = {
           </div>
           <div>
             <dt>{c.type}</dt>
-            <dd>{c.typeValue}</dd>
+            <dd>{data.category ?? c.typeValue}</dd>
           </div>
         </dl>
       </div>
 
-      <CoverArt variant={data.cover} label={data.stack.slice(0, 2).join(' / ')} />
+      <div class="cover-art"><img class="studio-cover" src={coverFor(data.cover)} alt="" /></div>
     </div>
   </section>
 

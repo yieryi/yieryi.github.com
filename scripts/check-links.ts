@@ -20,7 +20,7 @@ const missing: Array<{ from: string; link: string; resolved: string }> = [];
 
 const isExternal = (link: string) =>
   /^(https?:)?\/\//.test(link) ||
-  /^(mailto:|tel:|data:|javascript:)/.test(link) ||
+  /^(mailto:|tel:|blob:|data:|javascript:)/.test(link) ||
   link.startsWith('#');
 
 const exists = (target: string): boolean => {
@@ -41,8 +41,8 @@ for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
   const relativeFile = file.replace(`${dist}/`, '');
 
-  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    const raw = match[1];
+  for (const match of html.matchAll(/\s(?:href|src)\s*=\s*(["'])(.*?)\1/g)) {
+    const raw = match[2];
     if (isExternal(raw)) continue;
 
     const pathPart = raw.split('#')[0].split('?')[0];

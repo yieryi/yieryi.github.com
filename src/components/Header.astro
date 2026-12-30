@@ -4,19 +4,19 @@ import { site } from '../data/site';
 import {
   useTranslations,
   localizePath,
-  switchLangPath,
+
   type Lang,
 } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
+  switchHref:string;
 }
 
-const { lang } = Astro.props;
+const { lang, switchHref } = Astro.props;
 const t = useTranslations(lang);
 const pathname = Astro.url.pathname;
-const displayName = lang === 'zh' ? site.name : site.nameEn;
-const switchHref = switchLangPath(pathname, lang === 'zh' ? 'en' : 'zh');
+
 
 const navKeys: Record<string, 'nav.work' | 'nav.writing' | 'nav.lab' | 'nav.downloads' | 'nav.about'> = {
   '/work/': 'nav.work',
@@ -35,15 +35,11 @@ const isActive = (href: string) => {
 <header class="site-header" data-open="false">
   <div class="container header-inner">
     <a class="brand" href={localizePath('/', lang)}>
-      <span class="brand-mark" aria-hidden="true"><span>XA</span></span>
-      <span class="brand-text">
-        <span class="brand-name">{displayName}</span>
-        <span class="brand-sub">{site.handle}</span>
-      </span>
+      {site.name} / {site.nameEn}
     </a>
 
     <nav class="site-nav" id="site-navigation" aria-label={lang === 'zh' ? '主导航' : 'Main navigation'}>
-      {site.nav.map((item) => (
+      {site.nav.filter(item => item.href !== '/downloads/').map((item) => (
         <a
           class="nav-link"
           href={localizePath(item.href, lang)}
@@ -159,7 +155,7 @@ const isActive = (href: string) => {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) closeMenu();
+    if (window.innerWidth > 659) closeMenu();
   });
 
   const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
@@ -168,7 +164,7 @@ const isActive = (href: string) => {
 
   const applyTheme = (theme: 'light' | 'dark', persist = false) => {
     document.documentElement.dataset.theme = theme;
-    themeMeta?.setAttribute('content', theme === 'dark' ? '#09090b' : '#f4f4f5');
+    themeMeta?.setAttribute('content', theme === 'dark' ? '#0b101a' : '#ffffff');
     if (themeToggle) {
       const label =
         theme === 'dark'
@@ -177,7 +173,7 @@ const isActive = (href: string) => {
       themeToggle.setAttribute('aria-label', label);
       themeToggle.setAttribute('title', label);
     }
-    if (persist) localStorage.setItem(themeKey, theme);
+    if (persist) { try { localStorage.setItem(themeKey, theme); } catch { /* Private browsing */ } }
   };
 
   themeToggle?.addEventListener('click', () => {
@@ -185,5 +181,11 @@ const isActive = (href: string) => {
     applyTheme(current === 'dark' ? 'light' : 'dark', true);
   });
 
+  window.addEventListener('pageshow', () => {
+    try {
+      const value = localStorage.getItem(themeKey);
+      if (value === 'dark' || value === 'light') applyTheme(value);
+    } catch { /* Storage may be unavailable. */ }
+  });
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 </script>

@@ -1,0 +1,14 @@
+title: 数字工作台 · 光影实验
+titleEn: Desk lighting experiment
+description: 点亮台灯，切换两块屏幕，看看 Shader 怎样模拟玻璃色散和咖啡热气。
+descriptionEn: Try the lamp, screens and glass sculpture in a WebGL lighting study.
+category: 图形学
+categoryEn: Graphics
+tags: [WebGL, GLSL, Shader]
+cover: /studio/glass.webp
+url: /lab/desk/
+urlEn: /en/lab/desk/
+featured: true
+order: 3
+status: stable
+draft: false

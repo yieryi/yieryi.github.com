@@ -5,7 +5,7 @@ import SeriesPage from '../../../../components/pages/SeriesPage.astro';
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   const series = [
-    ...new Set(posts.map((post) => post.data.seriesEn).filter(Boolean)),
+    ...new Set(posts.map((post) => (post.data.seriesEn ?? post.data.series)).filter(Boolean)),
   ] as string[];
   return series.map((name) => ({
     params: { series: name },
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 
 const { series } = Astro.props;
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .filter((post) => post.data.seriesEn === series)
+  .filter((post) => (post.data.seriesEn ?? post.data.series) === series)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 

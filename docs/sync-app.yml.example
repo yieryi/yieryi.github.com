@@ -1,0 +1,55 @@
+# 复制到独立 App 仓库的 .github/workflows/sync-app.yml，修改 APP_NAME 和构建步骤。
+name: Sync app to personal site
+on:
+  workflow_dispatch:
+env:
+  APP_NAME: shader-playground
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-dist
+          path: dist/
+          if-no-files-found: error
+  sync:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: yieryi/yieryi.github.com
+          ref: astro
+          token: ${{ secrets.SITE_WRITE_TOKEN }}
+          path: site
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-dist
+          path: bundle
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - working-directory: site
+        run: |
+          bun install --frozen-lockfile
+          bun run import:app --name "$APP_NAME" --source ../bundle --replace
+          git add -A -- "app-bundles/$APP_NAME" "src/content/apps/$APP_NAME.yaml"
+          if git diff --cached --quiet; then exit 0; fi
+          bun run verify
+          git config user.name github-actions
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update $APP_NAME"
+          git push origin HEAD:astro

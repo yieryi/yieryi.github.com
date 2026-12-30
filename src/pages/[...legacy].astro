@@ -4,7 +4,12 @@ import { legacyRedirects } from '../data/legacy';
 import { site } from '../data/site';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({data})=>!data.draft);
+  const projects = await getCollection('projects', ({data})=>!data.draft);
+  const targets = new Set([
+    ...posts.map(p=>'/writing/'+p.id+'/'),
+    ...projects.map(p=>'/work/'+p.id+'/'),
+  ]);
   const fromPosts = posts
     .filter((post) => post.data.legacy)
     .map((post) => ({
@@ -14,6 +19,7 @@ export async function getStaticPaths() {
 
   const seen = new Set<string>();
   const redirects = [...fromPosts, ...legacyRedirects].filter((item) => {
+    if (!targets.has(item.to.replace(/^\/en\//, '/'))) return false;
     if (seen.has(item.from)) return false;
     seen.add(item.from);
     return true;

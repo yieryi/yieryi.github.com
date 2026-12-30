@@ -1,0 +1,53 @@
+---
+import { appsFor } from '../utils/catalog';
+import type { Lang } from '../i18n/utils';
+interface Props {lang: Lang}
+const {lang}=Astro.props;
+const apps=await appsFor(lang);
+const zh=lang==='zh';
+const statuses=zh?{beta:'测试版',experimental:'实验中'}:{beta:'Beta',experimental:'Experimental'};
+const categories=[...new Set(apps.map(app=>app.category))];
+---
+{apps.length>0 && <section class="apps" aria-label={zh?'应用与实验':'Apps and experiments'}>
+  <div class="apps-head">
+    <h2>{zh?'应用与实验':'Apps and experiments'}</h2>
+    {categories.length>1 && <select aria-label={zh?'按分类筛选应用':'Filter apps by category'} data-app-category>
+      <option value="">{zh?'全部分类':'All categories'}</option>
+      {categories.map(category=><option value={category}>{category}</option>)}
+    </select>}
+  </div>
+  {apps.map(app=><article data-app={app.category}>
+    <a href={app.href} class="app-link">
+      <img loading="lazy" src={app.cover} alt="" width="240" height="126" />
+      <div>
+        <h3>{app.title} ↗</h3>
+        <p>{app.description}</p>
+        <small>{[app.category,...app.tags,...(app.status==='stable'?[]:[statuses[app.status]])].join(' · ')}</small>
+      </div>
+    </a>
+    {app.github && <a class="repo" href={app.github}>GitHub ↗</a>}
+  </article>)}
+</section>}
+<script>
+ document.querySelectorAll<HTMLSelectElement>('[data-app-category]').forEach(select=>{
+   const filter=()=>select.closest('section')?.querySelectorAll<HTMLElement>('[data-app]').forEach(item=>{
+     item.hidden=!!select.value && item.dataset.app!==select.value;
+   });
+   select.addEventListener('change',filter);
+   filter();
+ });
+</script>
+<style>
+.apps{margin-block:12px 44px}
+.apps-head,article,.app-link{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.apps-head{margin-bottom:16px}
+select{background:var(--paper);border:1px solid var(--border);color:inherit;border-radius:6px;padding:6px 12px;max-width:45%}
+article{border-top:1px solid var(--border);padding:22px 0}
+.app-link{justify-content:flex-start;flex:1;min-width:0;overflow-wrap:anywhere}
+.app-link:hover h3,.repo:hover{color:var(--accent-ink)}
+img{width:min(30%,218px);border-radius:6px;aspect-ratio:1.9;object-fit:cover}
+p{margin:5px 0;font-size:.94rem;color:var(--ink-soft)}
+small,.repo{font-size:.82rem;color:var(--ink-mute)}
+.repo{white-space:nowrap}
+@media(max-width:600px){article,.app-link{align-items:stretch;flex-direction:column;gap:12px}img{width:100%}h2{font-size:1.25rem}}
+</style>
