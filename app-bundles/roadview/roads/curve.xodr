@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+ <header revMajor="1" revMinor="8" name="curve" version="1.00"/>
+ <road id="1" length="600" junction="-1" rule="RHT">
+  <planView>
+    <geometry s="0" x="0" y="0" hdg="0" length="130"><line/></geometry>
+    <geometry s="130" x="130" y="0" hdg="0" length="110"><arc curvature="0.009"/></geometry>
+    <geometry s="240" x="222.89177540005784" y="50.14557104649027" hdg="0.9899999999999999" length="60"><line/></geometry>
+    <geometry s="300" x="255.8131670349531" y="100.3071297625215" hdg="0.9899999999999999" length="110"><arc curvature="-0.009"/></geometry>
+    <geometry s="410" x="348.70494243501093" y="150.45270080901176" hdg="0" length="190"><line/></geometry>
+  </planView>
+  <elevationProfile>
+    <elevation s="0" a="0" b="0" c="0" d="0"/>
+  </elevationProfile>
+  <lanes><laneSection s="0">
+    <left>
+      <lane id="1" type="driving" level="false">
+        <width sOffset="0" a="3.6" b="0" c="0" d="0"/>
+        <roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.15"/>
+      </lane>
+    </left>
+    <center>
+      <lane id="0" type="none" level="false">
+        
+        <roadMark sOffset="0" type="solid" weight="standard" color="yellow" width="0.15"/>
+      </lane>
+    </center>
+    <right>
+      <lane id="-1" type="driving" level="false">
+        <width sOffset="0" a="3.6" b="0" c="0" d="0"/>
+        <roadMark sOffset="0" type="broken" weight="standard" color="white" width="0.15"/>
+      </lane>
+      <lane id="-2" type="driving" level="false">
+        <width sOffset="0" a="3.6" b="0" c="0" d="0"/>
+        <roadMark sOffset="0" type="broken" weight="standard" color="white" width="0.15"/>
+      </lane>
+      <lane id="-3" type="driving" level="false">
+        <width sOffset="0" a="3.6" b="0" c="0" d="0"/>
+        <roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.15"/>
+      </lane>
+    </right>
+  </laneSection></lanes>
+ </road>
+</OpenDRIVE>

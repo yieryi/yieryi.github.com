@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+  <header revMajor="1" revMinor="8" name="exit" version="1.00"/>
+  <road name="入口" id="1" length="175" junction="-1" rule="RHT">
+    <link><successor elementType="junction" elementId="9"/></link>
+    <planView><geometry s="0" x="0" y="0" hdg="0" length="175"><line/></geometry></planView>
+    <lanes><laneSection s="0">
+      <center><lane id="0" type="none" level="false"><roadMark sOffset="0" type="solid" color="white" weight="standard" width="0.15"/></lane></center>
+      <right><lane id="-1" type="driving" level="false"><width sOffset="0" a="3.6" b="0" c="0" d="0"/><roadMark sOffset="0" type="broken" color="white" weight="standard" width="0.15"/></lane><lane id="-2" type="driving" level="false"><width sOffset="0" a="3.6" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" color="white" weight="standard" width="0.15"/></lane></right>
+    </laneSection></lanes>
+  </road>
+  <road name="直行连接道" id="2" length="80" junction="9" rule="RHT">
+    <link><predecessor elementType="road" elementId="1" contactPoint="end"/><successor elementType="road" elementId="4" contactPoint="start"/></link>
+    <planView><geometry s="0" x="175" y="0" hdg="0" length="80"><line/></geometry></planView>
+    <lanes><laneSection s="0">
+      <center><lane id="0" type="none" level="false"><roadMark sOffset="0" type="none" color="white" weight="standard" width="0.15"/></lane></center>
+      <right><lane id="-1" type="driving" level="false"><width sOffset="0" a="3.6" b="0" c="0" d="0"/><roadMark sOffset="0" type="none" color="white" weight="standard" width="0.15"/></lane><lane id="-2" type="driving" level="false"><width sOffset="0" a="3.6" b="0" c="0" d="0"/><roadMark sOffset="0" type="none" color="white" weight="standard" width="0.15"/></lane></right>
+    </laneSection></lanes>
+  </road>
+  <road name="直行出口" id="4" length="235" junction="-1" rule="RHT">
+    <link><predecessor elementType="junction" elementId="9"/></link>
+    <planView><geometry s="0" x="255" y="0" hdg="0" length="235"><line/></geometry></planView>
+    <lanes><laneSection s="0">
+      <center><lane id="0" type="none" level="false"><roadMark sOffset="0" type="solid" color="white" weight="standard" width="0.15"/></lane></center>
+      <right><lane id="-1" type="driving" level="false"><width sOffset="0" a="3.6" b="0" c="0" d="0"/><roadMark sOffset="0" type="broken" color="white" weight="standard" width="0.15"/></lane><lane id="-2" type="driving" level="false"><width sOffset="0" a="3.6" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" color="white" weight="standard" width="0.15"/></lane></right>
+    </laneSection></lanes>
+  </road>
+  <road name="右转连接道" id="3" length="80" junction="9" rule="RHT">
+    <link><predecessor elementType="road" elementId="1" contactPoint="end"/><successor elementType="road" elementId="5" contactPoint="start"/></link>
+    <planView><geometry s="0" x="175" y="0" hdg="0" length="80"><arc curvature="-0.00775"/></geometry></planView>
+    <lanes><laneSection s="0">
+      <center><lane id="0" type="none" level="false"><roadMark sOffset="0" type="none" color="white" weight="standard" width="0.15"/></lane></center>
+      <right><lane id="-1" type="driving" level="false"><width sOffset="0" a="3.6" b="0" c="0" d="0"/><roadMark sOffset="0" type="none" color="white" weight="standard" width="0.15"/></lane><lane id="-2" type="driving" level="false"><width sOffset="0" a="3.6" b="0" c="0" d="0"/><roadMark sOffset="0" type="none" color="white" weight="standard" width="0.15"/></lane></right>
+    </laneSection></lanes>
+  </road>
+  <road name="右转出口" id="5" length="235" junction="-1" rule="RHT">
+    <link><predecessor elementType="junction" elementId="9"/></link>
+    <planView><geometry s="0" x="249.97227877900713" y="-24.01568301128595" hdg="-0.62" length="235"><line/></geometry></planView>
+    <lanes><laneSection s="0">
+      <center><lane id="0" type="none" level="false"><roadMark sOffset="0" type="solid" color="white" weight="standard" width="0.15"/></lane></center>
+      <right><lane id="-1" type="driving" level="false"><width sOffset="0" a="3.6" b="0" c="0" d="0"/><roadMark sOffset="0" type="broken" color="white" weight="standard" width="0.15"/></lane><lane id="-2" type="driving" level="false"><width sOffset="0" a="3.6" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" color="white" weight="standard" width="0.15"/></lane></right>
+    </laneSection></lanes>
+  </road>
+  <junction id="9" name="分流" type="default">
+    <connection id="0" incomingRoad="1" connectingRoad="2" contactPoint="start">
+      <laneLink from="-1" to="-1"/>
+      <laneLink from="-2" to="-2"/>
+    </connection>
+    <connection id="1" incomingRoad="1" connectingRoad="3" contactPoint="start">
+      <laneLink from="-1" to="-1"/>
+      <laneLink from="-2" to="-2"/>
+    </connection>
+  </junction>
+</OpenDRIVE>

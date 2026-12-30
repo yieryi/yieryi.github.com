@@ -1,0 +1,13 @@
+title: 镜途 · 驾驶视野模拟器
+titleEn: Roadview · Driving Simulator
+description: 对照前窗、左右后视镜、车内后视镜和俯视地图，观察邻车切入、超车与匝道汇入时的相对位置。支持时间回退和重复练习。
+descriptionEn: Compare the windshield, mirrors and overhead map during lane changes, overtaking and merging. Rewind and repeat each scenario. Chinese interface.
+category: 驾驶模拟
+categoryEn: Driving simulation
+tags: [Three.js, WebGL, OpenDRIVE]
+cover: /studio/map.webp
+url: /apps/roadview/
+status: beta
+featured: false
+order: 1
+draft: false
