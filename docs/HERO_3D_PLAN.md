@@ -1,5 +1,7 @@
 # 首屏 3D 重构方案（Digital Terrain Hero）
 
+> **历史方案，已归档。** 下文的身份、分支、上线状态、技术选型和待办只反映当时阶段。当前请从 [协作指南](../AGENTS.md)、[设计基线](DESIGN.md) 和 [维护手册](OPERATIONS.md) 开始。
+
 > 状态：第二版完成，视觉调优中
 > 开始日期：2026-11-13
 > 主计划：[`REFACTOR_PLAN.md`](./REFACTOR_PLAN.md)

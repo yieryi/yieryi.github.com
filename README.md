@@ -8,12 +8,24 @@
 - 主题：日间 / 夜间切换，默认日间，选择持久化
 - 部署：`astro` 源码 → GitHub Actions → `main` 部署产物 → GitHub Pages
 
+## 协作与文档
+
+**新协作者和 AI 请先读 [AGENTS.md](AGENTS.md)**。如果只看到构建后的 HTML，请切换到 [astro 源码分支](https://github.com/yieryi/yieryi.github.com/tree/astro)。
+
+| 想完成的事 | 参考文档 |
+| --- | --- |
+| 了解品牌、视觉、工作台和响应式验收 | [设计基线](docs/DESIGN.md) |
+| 本地开发、增加页面、修改双语和数据流 | [开发指南](docs/DEVELOPMENT.md) |
+| 写文章、加案例、部署应用和 Shader | [内容发布](docs/PUBLISHING.md) |
+| 使用网站、管理媒体和下载、排查常见问题 | [使用说明](docs/USAGE.md) |
+| 更新镜途、发布、线上验证和回滚 | [维护手册](docs/OPERATIONS.md) |
+
 ## 本地开发
 
 推荐 Node.js 24 和 [Bun](https://bun.sh/) 1.1+。
 
 ```bash
-bun install
+bun install --frozen-lockfile
 bun run dev        # http://localhost:4321
 bun run build      # 构建到 dist/
 bun run preview    # 预览构建结果
@@ -42,15 +54,13 @@ bun run new:project  # 新建项目案例
 - 图片：`public/assets/images/`
 - 视频：`public/assets/videos/`
 
-详细操作见：
-
-- [重构方案](./docs/REFACTOR_PLAN.md)
-- [使用说明](./docs/USAGE.md)
+- 应用配置与可公开的运行包分别位于 `src/content/apps/` 和 `app-bundles/`。镜途原工程与源码映射留在站外。
 
 ## 目录
 
 ```
-docs/                  方案与使用说明
+app-bundles/           已导入的静态应用生产包
+docs/                  当前指南与历史方案
 public/                静态资源、下载文件、favicon、OG 图
 scripts/               新建内容脚本
 src/
@@ -77,6 +87,10 @@ src/
 推送到 `astro` 后，GitHub Actions 会执行检查、构建，并把 `dist/` 发布到 `main`。GitHub Pages 保持 **Deploy from a branch → main / (root)** 即可。
 
 不要直接在 `main` 上修改源码。
+
+## 历史资料
+
+[早期重构方案](docs/REFACTOR_PLAN.md)、[极客风设计](docs/DESIGN_GEEK_TECH.md) 和 [数字地形首屏](docs/HERO_3D_PLAN.md) 记录当时的探索。现行行为请查上面的协作与文档表。
 
 ## License
 

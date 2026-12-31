@@ -38,6 +38,8 @@ bun run new:app --name vision-demo --title "图像识别" --description "上传�
 
 ## 独立静态应用
 
+更新现有的镜途时请先看[维护手册](OPERATIONS.md)。仅允许发布生产包，不上传模拟器源码和源码映射。导入命令检查目录结构，不能判断每个文件是否适合公开。
+
 先在应用工程构建，确保产物根目录有 index.html。以 Vite 为例，把 base 设置为 `'/apps/shader-playground/'` 或 `'./'`，单页应用建议用哈希路由。回到网站根目录执行
 
 ```sh
@@ -85,7 +87,7 @@ status 支持 stable、beta、experimental。封面推荐横图。案例和可�
 ## 验证与上线
 
 1. 运行 `bun run verify` 完成类型检查、构建和站内链接检查。使用 `bun run preview` 检查交互、外链和应用资源。脚本无法检测运行时请求和服务端响应。
-2. 修改维护脚本后可运行 `bun run test:content`，临时副本会验证新增内容、草稿隐藏、英文回退和应用更新。
+2. 修改维护脚本后按[内容测试说明](DEVELOPMENT.md#内容测试)验证新增内容、草稿隐藏、英文回退和应用更新。当前测试脚本的临时副本漏拷了镜途产物，指南提供了临时验证办法。
 3. 将已检查的修改合入并推送到源码分支 `astro`。现有 [发布工作流](../.github/workflows/publish.yml) 验证后把 dist 发布到 main。开发分支不会自动上线。
 
 可选的跨仓库同步需要先将本站改动合入 astro。将 [同步模板](./sync-app.yml.example) 复制到自己信任的应用仓库的 .github/workflows/sync-app.yml，调整 APP_NAME、构建命令和产物路径。在应用仓库配置 SITE_WRITE_TOKEN，仅授予这个网站仓库的 Contents 读写权限。手动运行该工作流会将产物同步到网站 astro 分支并触发发布，首次导入默认公开。按需增加仅限受信分支的 push 触发器。无需跨仓库同步时不必配置令牌。
